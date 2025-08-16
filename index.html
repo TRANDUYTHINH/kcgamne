@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Rút Kim Cương Free Fire</title>
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+    }
+    .container {
+        background: #fff;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        text-align: center;
+        width: 400px;
+    }
+    h2 {
+        margin-bottom: 20px;
+        color: #333;
+    }
+    .packages {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+    .package {
+        padding: 15px;
+        border: 2px solid transparent;
+        border-radius: 12px;
+        background: #f8f9fa;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .package:hover {
+        transform: translateY(-3px);
+        border-color: #4facfe;
+    }
+    .package.active {
+        border-color: #4facfe;
+        background: #e0f7ff;
+        font-weight: bold;
+    }
+    button {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 30px;
+        background: #4facfe;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        background: #00c6ff;
+    }
+    /* Overlay */
+    .overlay {
+        position: fixed;
+        top:0; left:0;
+        width:100%; height:100%;
+        background: rgba(0,0,0,0.6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        visibility: hidden;
+    }
+    .overlay.active {
+        visibility: visible;
+    }
+    /* Loading spinner */
+    .loader {
+        border: 6px solid #f3f3f3;
+        border-top: 6px solid #4facfe;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+        0% {transform: rotate(0deg);}
+        100% {transform: rotate(360deg);}
+    }
+    /* Success checkmark */
+    .success {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #4caf50, #81c784);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        animation: pop 0.5s ease-out;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+    .success:before {
+        content: "✔";
+        font-size: 40px;
+        color: white;
+    }
+    @keyframes pop {
+        0% {transform: scale(0.5); opacity: 0;}
+        100% {transform: scale(1); opacity: 1;}
+    }
+    /* Khung trắng chữ đen cho phần thành công */
+    .message {
+        margin-top: 15px;
+        color: #333; /* Chữ đen */
+        font-size: 18px;
+        text-align: center;
+        background: #fff; /* Nền trắng */
+        padding: 10px;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h2>Rút Kim Cương Free Fire</h2>
+    <input type="text" id="playerId" placeholder="Nhập ID game..." style="padding:10px; width:100%; border-radius:8px; border:1px solid #ccc; margin-bottom:20px;">
+    <div class="packages">
+        <div class="package">51 KC<br>Gói 2k</div>
+        <div class="package">113 KC<br>Gói 4xu</div>
+        <div class="package">283 KC<br>Gói 6xu</div>
+        <div class="package">566 KC<br>Gói 8xu</div>
+        <div class="package">1132 KC<br>Gói 20xu</div>
+        <div class="package">2830 KC<br>Gói 30xu</div>
+        <div class="package">5750 KC<br>Gói 39xu</div>
+        <div class="package">11500 KC<br>Gói 110xu</div>
+    </div>
+    <button onclick="thanhToan()">Thanh Toán</button>
+</div>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay">
+    <div id="statusBox">
+        <div class="loader" id="loader"></div>
+    </div>
+</div>
+
+<script>
+    let selectedPackage = null;
+    const packages = document.querySelectorAll(".package");
+    packages.forEach(p => {
+        p.addEventListener("click", () => {
+            packages.forEach(el => el.classList.remove("active"));
+            p.classList.add("active");
+            selectedPackage = p.innerText;
+        });
+    });
+
+    function thanhToan() {
+        const playerId = document.getElementById("playerId").value;
+        if(!playerId) {
+            alert("Vui lòng nhập ID game trước!");
+            return;
+        }
+        if(!selectedPackage) {
+            alert("Vui lòng chọn gói nạp!");
+            return;
+        }
+
+        const overlay = document.getElementById("overlay");
+        const statusBox = document.getElementById("statusBox");
+
+        // Hiện loading
+        overlay.classList.add("active");
+        statusBox.innerHTML = '<div class="loader"></div>';
+
+        // Sau 2.5 giây hiện success
+        setTimeout(()=>{
+            statusBox.innerHTML = `
+                <div class="success"></div>
+                <div class="message">Thanh toán thành công cho ID: <b>${playerId}</b><br>Gói: ${selectedPackage}</div>
+            `;
+        }, 2500);
+
+        // Tự ẩn sau 5s
+        setTimeout(()=>{
+            overlay.classList.remove("active");
+        }, 5000);
+    }
+</script>
+</body>
+</html>
